@@ -7,7 +7,7 @@ import {
   getPaymentStatus,
   getProcessingStatus,
 } from '@/entities/order'
-import { buildDemoOrder } from './demo-order'
+import { DEMO_STATES, buildDemoOrder, getDemoState } from './demo-order'
 
 const FULL_TOTAL = 13178600
 
@@ -28,6 +28,10 @@ it.each([
     expect(getOrderTotals(order)).toMatchObject({ matchedKopecks: total, canChange })
   },
 )
+
+it.each(DEMO_STATES)('состояние %s узнаётся по данным заявки', (state) => {
+  expect(getDemoState(buildDemoOrder(getOrder(), state))).toBe(state)
+})
 
 it('состояние по умолчанию показывает учебные данные без изменений', () => {
   expect(buildDemoOrder(getOrder(), 'matching')).toEqual(getOrder())

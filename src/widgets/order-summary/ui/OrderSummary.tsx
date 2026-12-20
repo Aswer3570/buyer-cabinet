@@ -29,6 +29,7 @@ export function OrderSummary({ order }: { order: Order }) {
           <p className={matchedCount > 0 ? styles.total : styles.noTotal}>
             {matchedCount > 0 ? formatMoney(matchedKopecks) : 'Появится после подбора'}
           </p>
+          {matchedCount > 0 && !canChange && <p className={styles.hint}>Сумма окончательная</p>}
         </div>
 
         {matchedCount > 0 && canChange && (
@@ -62,7 +63,7 @@ export function OrderSummary({ order }: { order: Order }) {
 
         {invoice && (
           <div className={styles.invoice}>
-            <DownloadInvoice invoice={invoice} />
+            <DownloadInvoice invoice={invoice} isPaid={payment === 'paid'} />
             <p className={styles.hint}>
               В счёте {matchedCount}{' '}
               {plural(

@@ -3,11 +3,16 @@ import styles from './DownloadInvoice.module.scss'
 
 interface DownloadInvoiceProps {
   invoice: NonNullable<Order['invoice']>
+  isPaid: boolean
 }
 
-export function DownloadInvoice({ invoice }: DownloadInvoiceProps) {
+export function DownloadInvoice({ invoice, isPaid }: DownloadInvoiceProps) {
   return (
-    <a className={styles.button} href={invoice.url} download={invoice.filename}>
+    <a
+      className={isPaid ? styles.secondary : styles.primary}
+      href={invoice.url}
+      download={invoice.filename}
+    >
       Скачать счёт (PDF)
     </a>
   )

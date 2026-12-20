@@ -1,4 +1,10 @@
-import { answerUnavailable, type Order, type OrderItem } from '@/entities/order'
+import {
+  answerUnavailable,
+  getPaymentStatus,
+  getProcessingStatus,
+  type Order,
+  type OrderItem,
+} from '@/entities/order'
 
 export const DEMO_STATES = ['received', 'matching', 'needs-answer', 'ready', 'paid'] as const
 
@@ -21,6 +27,10 @@ function excludeUnavailable(order: Order): Order {
   return order.items
     .filter((item) => item.status === 'unavailable')
     .reduce((current, item) => answerUnavailable(current, item.id, 'exclude'), order)
+}
+
+export function getDemoState(order: Order): DemoState {
+  return getPaymentStatus(order) === 'paid' ? 'paid' : getProcessingStatus(order)
 }
 
 export function buildDemoOrder(order: Order, state: DemoState): Order {

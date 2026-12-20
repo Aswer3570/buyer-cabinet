@@ -9,7 +9,7 @@ interface UnmatchedText {
 
 export const UNMATCHED_TEXTS: Record<Exclude<OrderItem['status'], 'matched'>, UnmatchedText> = {
   pending: {
-    badge: 'Подбираем товар',
+    badge: 'Ожидает подбора',
     note: 'Цена и срок появятся после подбора.',
     price: 'Уточняется',
     total: 'Пока не в итоге',
