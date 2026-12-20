@@ -7,7 +7,7 @@ import { getOrderTotals } from './order-totals'
 export interface StatusDescription {
   title: string
   now: string
-  /** null, если сейчас действие за торговой компанией. */
+  /** null, если действие за торговой компанией или вопрос задаётся по конкретной позиции. */
   action: string | null
   next: string
 }
@@ -44,7 +44,7 @@ export function describeStatus(order: Order): StatusDescription {
       return {
         title,
         now: `Подобрали ${matched}. Не нашли у поставщиков: ${listNames(order.items, 'unavailable')}.`,
-        action: 'Исключить позицию из заявки или искать дальше?',
+        action: null,
         next: 'После вашего ответа завершим предложение или продолжим подбор.',
       }
     case 'ready': {

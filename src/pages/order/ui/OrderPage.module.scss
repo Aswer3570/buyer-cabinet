@@ -33,19 +33,6 @@
   color: var(--color-muted);
 }
 
-.columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-}
-
-@media (min-width: 760px) {
-  // Пока нет ни счёта, ни вопроса, второй колонки не существует.
-  .columns:has(> :nth-child(2)) {
-    grid-template-columns: minmax(0, 1fr) 320px;
-  }
-}
-
 @media (min-width: 1080px) {
   .page {
     grid-template-columns: 232px minmax(0, 1fr);

@@ -12,27 +12,24 @@ export function ResolveItem({ item, onAnswer }: ResolveItemProps) {
 
   return (
     <div className={styles.question} role="group" aria-labelledby={titleId}>
-      <div className={styles.item}>
+      <div>
         <h3 id={titleId} className={styles.title}>
-          {item.clientName}
+          Что делать с позицией «{item.clientName}», {item.quantity} {item.unit}?
         </h3>
         <p className={styles.hint}>
-          {item.quantity} {item.unit}, не нашли у поставщиков
+          Если исключить, сумма не изменится и счёт можно будет оплатить. Если искать дальше, сумма
+          ещё может измениться.
         </p>
       </div>
-      <div className={styles.option}>
+      <div className={styles.buttons}>
         <Button variant="primary" onClick={() => onAnswer('exclude')}>
           <Icon name="remove" />
-          Исключить из заявки
+          Исключить
         </Button>
-        <p className={styles.hint}>Сумма не изменится, счёт можно будет оплатить.</p>
-      </div>
-      <div className={styles.option}>
         <Button variant="secondary" onClick={() => onAnswer('keep-searching')}>
           <Icon name="search" />
           Искать дальше
         </Button>
-        <p className={styles.hint}>Продолжим подбор, сумма ещё может измениться.</p>
       </div>
     </div>
   )

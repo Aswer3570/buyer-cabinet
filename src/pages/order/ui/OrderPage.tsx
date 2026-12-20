@@ -12,7 +12,6 @@ import {
 } from '@/features/switch-demo-state'
 import { plural } from '@/shared/lib'
 import { CabinetSidebar } from '@/widgets/cabinet-sidebar'
-import { NextStep } from '@/widgets/next-step'
 import { OrderItems } from '@/widgets/order-items'
 import { OrderOverview } from '@/widgets/order-overview'
 import { OrderStatus } from '@/widgets/order-status'
@@ -44,10 +43,7 @@ export function OrderPage({ order: sourceOrder }: { order: Order }) {
           </p>
         </header>
         <OrderOverview order={order} />
-        <div className={styles.columns}>
-          <OrderStatus order={order} />
-          <NextStep order={order} onAnswer={handleAnswer} />
-        </div>
+        <OrderStatus order={order} onAnswer={handleAnswer} />
         <OrderItems order={order} />
         <PayerDetails payer={order.payer} />
       </main>
