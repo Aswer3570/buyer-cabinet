@@ -1,0 +1,14 @@
+.button {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  color: var(--color-paper);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--color-accent-dark);
+  }
+}

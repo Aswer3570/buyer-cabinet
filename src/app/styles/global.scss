@@ -1,4 +1,18 @@
 :root {
+  --color-page: #e9eef0;
+  --color-paper: #fff;
+  --color-soft: #f3f6f7;
+  --color-ink: #14262c;
+  --color-muted: #536469;
+  --color-line: #dbe3e6;
+  --color-line-strong: #8fa0a6;
+  --color-accent: #b8451a;
+  --color-accent-dark: #97360f;
+  --color-accent-pale: #fdeee7;
+  --color-done: #1f6b5c;
+  --color-done-pale: #e3f1ed;
+  --color-focus: #1c5fd0;
+
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -7,7 +21,16 @@
   --space-6: 32px;
   --space-7: 48px;
 
+  --radius-small: 6px;
+  --radius-control: 10px;
+  --radius-card: 16px;
+
   --font-text: 'Golos Text Variable', system-ui, sans-serif;
+  --text-small: 0.875rem;
+  --text-base: 1rem;
+  --text-title: 1.25rem;
+  --text-large: 1.75rem;
+  --text-total: 2.25rem;
 
   color-scheme: light;
 }
@@ -23,12 +46,34 @@
 }
 
 body {
+  background: var(--color-page);
+  color: var(--color-ink);
   font-family: var(--font-text);
+  font-size: var(--text-base);
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
 }
 
 button,
 input {
   color: inherit;
   font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }

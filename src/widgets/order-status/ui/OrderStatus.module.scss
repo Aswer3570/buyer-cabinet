@@ -1,0 +1,45 @@
+.status {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.lead {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 65ch;
+}
+
+.title {
+  font-size: var(--text-large);
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.step {
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-soft);
+
+  &[data-action='answer'],
+  &[data-action='pay'] {
+    background: var(--color-accent-pale);
+  }
+}
+
+.step dd {
+  margin: 0;
+}
+
+.term {
+  margin-bottom: var(--space-1);
+  font-weight: 600;
+}
+
+@container (min-width: 560px) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
