@@ -1,41 +1,130 @@
 .track {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-1);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .stage {
-  padding-right: var(--space-2);
+  position: relative;
+  display: flex;
+  flex-direction: column;
   color: var(--color-muted);
   font-size: var(--text-small);
-  line-height: 1.35;
+  line-height: 1.4;
 
-  &::before {
-    display: block;
-    height: 10px;
-    margin-bottom: var(--space-2);
+  &:not(:last-child)::before,
+  &:not(:last-child)::after {
+    position: absolute;
+    top: 15px;
+    height: 2px;
+    border-radius: var(--radius-pill);
     background: var(--color-line);
     content: '';
   }
 
-  &:first-child::before {
-    border-radius: var(--radius-small) 0 0 var(--radius-small);
+  &:not(:last-child)::after {
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
   }
 
-  &:last-child::before {
-    border-radius: 0 var(--radius-small) var(--radius-small) 0;
+  &[data-progress='done']:not(:last-child)::after {
+    transform: none;
+  }
+}
+
+// Крайние этапы прижаты к краям, средний по центру, поэтому линии выходят за свою колонку.
+.stage:first-child::before,
+.stage:first-child::after {
+  right: calc(-50% + 22px);
+  left: 38px;
+}
+
+.stage:nth-child(2) {
+  align-items: center;
+  text-align: center;
+
+  &::before,
+  &::after {
+    right: calc(-100% + 38px);
+    left: calc(50% + 22px);
+  }
+}
+
+.stage:last-child {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.marker {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 10px;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  place-items: center;
+}
+
+.stage[data-progress='done'] .marker {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+.stage[data-progress='current'] .marker {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px var(--color-accent-pale);
+  color: var(--color-accent);
+}
+
+.name {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.stage[data-progress='upcoming'] .name {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.stage[data-progress='current'] .progress {
+  color: var(--color-accent);
+}
+
+// Линия доходит до этапа, и только потом загорается он сам.
+@media (prefers-reduced-motion: no-preference) {
+  .stage {
+    --stage-delay: 0ms;
+
+    &::after {
+      transition: transform var(--motion-slow) var(--motion-ease) var(--stage-delay);
+    }
   }
 
-  &[data-progress='done']::before {
-    background: var(--color-done);
+  .stage:nth-child(2) {
+    --stage-delay: 200ms;
   }
 
-  &[data-progress='current'] {
-    color: var(--color-ink);
-    font-weight: 600;
+  .stage:last-child {
+    --stage-delay: 400ms;
   }
 
-  &[data-progress='current']::before {
-    background: linear-gradient(90deg, var(--color-accent) 60%, var(--color-line) 60%);
+  .marker {
+    transition:
+      background-color var(--motion-slow) var(--stage-delay),
+      border-color var(--motion-slow) var(--stage-delay),
+      box-shadow var(--motion-slow) var(--stage-delay);
+  }
+
+  .marker path {
+    stroke-dasharray: 1;
+    animation: draw var(--motion-slow) var(--motion-ease) calc(var(--stage-delay) + 150ms) backwards;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
   }
 }

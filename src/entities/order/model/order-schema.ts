@@ -32,14 +32,12 @@ export const orderSchema = z.object({
     kpp: z.string(),
     address: z.string(),
     email: z.string(),
-    note: z.string(),
   }),
   invoice: z
     .object({
       number: z.string().min(1),
       filename: z.string().min(1),
       url: z.string().startsWith('/'),
-      note: z.string(),
     })
     .nullable(),
   items: z

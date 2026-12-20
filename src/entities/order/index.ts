@@ -1,6 +1,7 @@
 export { getOrder } from './api/get-order'
 export { PAYMENT_STATUS_NAMES, PROCESSING_STATUS_NAMES } from './config/status-names'
 export { answerUnavailable, type UnavailableAnswer } from './lib/answer-unavailable'
+export { describeStatus } from './lib/describe-status'
 export {
   getBuyerAction,
   getPaymentStatus,

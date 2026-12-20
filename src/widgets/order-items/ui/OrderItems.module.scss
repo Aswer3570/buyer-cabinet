@@ -1,5 +1,5 @@
 .items {
-  --item-columns: minmax(0, 1fr) minmax(0, 1.35fr) 60px 92px 92px;
+  --item-columns: minmax(0, 1fr) minmax(0, 1.3fr) 128px 56px 76px 84px;
 }
 
 .header {
@@ -30,17 +30,17 @@
   display: none;
 }
 
-@container (min-width: 720px) {
+@container (min-width: 820px) {
   .columns {
     display: grid;
     grid-template-columns: var(--item-columns);
     gap: var(--space-4);
-    padding: 0 0 var(--space-2) var(--space-6);
+    padding: 0 0 10px var(--space-6);
     color: var(--color-muted);
     font-size: var(--text-small);
   }
 
-  .columns span:nth-child(n + 3) {
+  .columns span:nth-child(n + 4) {
     text-align: right;
   }
 }

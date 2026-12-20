@@ -1,17 +1,14 @@
-import {
-  PROCESSING_STATUS_NAMES,
-  getOrderTotals,
-  getPaymentStatus,
-  getProcessingStatus,
-  type Order,
-  type OrderItem,
-} from '@/entities/order'
 import { plural } from '@/shared/lib'
+import { PROCESSING_STATUS_NAMES } from '../config/status-names'
+import type { Order, OrderItem } from '../model/order-schema'
+import { getPaymentStatus, getProcessingStatus } from './order-status'
+import { getOrderTotals } from './order-totals'
 
 export interface StatusDescription {
   title: string
   now: string
-  action: string
+  /** null, если сейчас действие за торговой компанией. */
+  action: string | null
   next: string
 }
 
@@ -33,23 +30,21 @@ export function describeStatus(order: Order): StatusDescription {
       return {
         title,
         now: `Получили ваш список: ${totalCount} ${plural(totalCount, 'позиция', 'позиции', 'позиций')}. Менеджер проверяет его перед подбором.`,
-        action: 'От вас ничего не требуется.',
-        next: 'Подберём товары у поставщиков и покажем цены и сроки.',
+        action: null,
+        next: 'Менеджер подберёт товары у поставщиков, и здесь появятся цены и сроки.',
       }
     case 'matching':
       return {
         title,
         now: `Подобрали ${matched}. Ещё ищем: ${listNames(order.items, 'pending')}.`,
-        action: order.invoice
-          ? 'От вас ничего не требуется. Счёт на подобранные позиции уже можно скачать.'
-          : 'От вас ничего не требуется.',
-        next: 'Закончим подбор, покажем цену и срок и обновим сумму заявки.',
+        action: null,
+        next: 'Менеджер закончит подбор, и мы обновим цену, срок и сумму заявки.',
       }
     case 'needs-answer':
       return {
         title,
         now: `Подобрали ${matched}. Не нашли у поставщиков: ${listNames(order.items, 'unavailable')}.`,
-        action: 'Решите, исключить эту позицию из заявки или искать дальше.',
+        action: 'Исключить позицию из заявки или искать дальше?',
         next: 'После вашего ответа завершим предложение или продолжим подбор.',
       }
     case 'ready': {
@@ -62,17 +57,17 @@ export function describeStatus(order: Order): StatusDescription {
         return {
           title: 'Оплата получена',
           now,
-          action: 'От вас ничего не требуется.',
+          action: null,
           next: 'Отгрузим товары. Срок указан у каждой позиции и считается от оплаты.',
         }
       }
       return {
         title,
         now,
-        action: order.invoice
-          ? 'Скачайте счёт и оплатите его.'
-          : 'От вас ничего не требуется: счёт готовится.',
-        next: 'После оплаты отгрузим товары. Срок указан у каждой позиции.',
+        action: order.invoice ? 'Оплатите счёт, чтобы мы начали отгрузку.' : null,
+        next: order.invoice
+          ? 'После оплаты отгрузим товары. Срок указан у каждой позиции.'
+          : 'Менеджер подготовит счёт. После оплаты отгрузим товары.',
       }
     }
   }

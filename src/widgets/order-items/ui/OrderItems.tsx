@@ -21,6 +21,7 @@ export function OrderItems({ order }: { order: Order }) {
         <div className={styles.columns} aria-hidden="true">
           <span>Вы просили</span>
           <span>Мы подобрали</span>
+          <span>Срок отгрузки</span>
           <span>Кол-во</span>
           <span>Цена</span>
           <span>Сумма</span>

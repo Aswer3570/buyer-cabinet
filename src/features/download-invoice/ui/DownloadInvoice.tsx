@@ -1,19 +1,20 @@
 import type { Order } from '@/entities/order'
-import styles from './DownloadInvoice.module.scss'
+import { ButtonLink, Icon } from '@/shared/ui'
 
 interface DownloadInvoiceProps {
   invoice: NonNullable<Order['invoice']>
-  isPaid: boolean
+  isMainAction: boolean
 }
 
-export function DownloadInvoice({ invoice, isPaid }: DownloadInvoiceProps) {
+export function DownloadInvoice({ invoice, isMainAction }: DownloadInvoiceProps) {
   return (
-    <a
-      className={isPaid ? styles.secondary : styles.primary}
+    <ButtonLink
+      variant={isMainAction ? 'primary' : 'secondary'}
       href={invoice.url}
       download={invoice.filename}
     >
+      <Icon name="download" />
       Скачать счёт (PDF)
-    </a>
+    </ButtonLink>
   )
 }

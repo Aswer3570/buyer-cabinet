@@ -1,29 +1,34 @@
 import type { OrderItem } from '@/entities/order'
+import type { PillTone } from '@/shared/ui'
 
 interface UnmatchedText {
+  tone: PillTone
   badge: string
-  note: string
+  eta: string
   price: string
   total: string
 }
 
 export const UNMATCHED_TEXTS: Record<Exclude<OrderItem['status'], 'matched'>, UnmatchedText> = {
   pending: {
+    tone: 'accent',
     badge: 'Ожидает подбора',
-    note: 'Цена и срок появятся после подбора.',
+    eta: 'Станет известен после подбора',
     price: 'Уточняется',
     total: 'Пока не в итоге',
   },
   unavailable: {
-    badge: 'Не нашли у поставщиков',
-    note: 'Нужно ваше решение.',
-    price: 'Нет предложения',
-    total: 'Не входит в итог',
+    tone: 'warning',
+    badge: 'Не нашли, нужен ваш ответ',
+    eta: 'Неизвестен',
+    price: 'Нет цены',
+    total: 'Не в итоге',
   },
   excluded: {
+    tone: 'neutral',
     badge: 'Исключено из заявки',
-    note: 'В счёт не входит.',
-    price: 'Нет предложения',
-    total: 'Не входит в итог',
+    eta: 'Не отгружается',
+    price: 'Нет цены',
+    total: 'Не в итоге',
   },
 }

@@ -1,19 +1,28 @@
-import { answerUnavailable, type Order, type UnavailableAnswer } from '@/entities/order'
+import {
+  answerUnavailable,
+  getOrderTotals,
+  type Order,
+  type UnavailableAnswer,
+} from '@/entities/order'
 import {
   DemoSwitcher,
   buildDemoOrder,
   getDemoState,
   useDemoState,
 } from '@/features/switch-demo-state'
+import { plural } from '@/shared/lib'
+import { CabinetSidebar } from '@/widgets/cabinet-sidebar'
+import { NextStep } from '@/widgets/next-step'
 import { OrderItems } from '@/widgets/order-items'
+import { OrderOverview } from '@/widgets/order-overview'
 import { OrderStatus } from '@/widgets/order-status'
-import { OrderSummary } from '@/widgets/order-summary'
 import { PayerDetails } from '@/widgets/payer-details'
 import styles from './OrderPage.module.scss'
 
 export function OrderPage({ order: sourceOrder }: { order: Order }) {
   const { state, changeState } = useDemoState()
   const order = buildDemoOrder(sourceOrder, state)
+  const { totalCount } = getOrderTotals(order)
 
   // Сервера нет, поэтому ответ покупателя переводит демо в соответствующее состояние.
   const handleAnswer = (itemId: number, answer: UnavailableAnswer) => {
@@ -21,33 +30,27 @@ export function OrderPage({ order: sourceOrder }: { order: Order }) {
   }
 
   return (
-    <>
-      <div className={styles.demo}>
-        <div className={styles.demoContent}>
+    <div className={styles.page}>
+      <aside className={styles.sidebar}>
+        <CabinetSidebar payer={order.payer}>
           <DemoSwitcher state={state} onChange={changeState} />
-        </div>
-      </div>
-      <div className={styles.page}>
+        </CabinetSidebar>
+      </aside>
+      <main className={styles.panel}>
         <header className={styles.header}>
-          <p className={styles.caption}>Кабинет покупателя</p>
           <h1 className={styles.title}>Заявка №{order.number}</h1>
-          <p className={styles.caption}>{order.payer.name}</p>
+          <p className={styles.caption}>
+            {totalCount} {plural(totalCount, 'позиция', 'позиции', 'позиций')}
+          </p>
         </header>
-        <main className={styles.content}>
-          <div className={styles.status}>
-            <OrderStatus order={order} onAnswer={handleAnswer} />
-          </div>
-          <div className={styles.summary}>
-            <OrderSummary order={order} />
-          </div>
-          <div className={styles.items}>
-            <OrderItems order={order} />
-          </div>
-          <div className={styles.payer}>
-            <PayerDetails payer={order.payer} />
-          </div>
-        </main>
-      </div>
-    </>
+        <OrderOverview order={order} />
+        <div className={styles.columns}>
+          <OrderStatus order={order} />
+          <NextStep order={order} onAnswer={handleAnswer} />
+        </div>
+        <OrderItems order={order} />
+        <PayerDetails payer={order.payer} />
+      </main>
+    </div>
   )
 }

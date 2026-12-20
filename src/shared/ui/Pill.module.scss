@@ -1,0 +1,35 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-small);
+  background: var(--color-soft);
+  color: var(--color-muted);
+  font-size: var(--text-small);
+  font-weight: 500;
+
+  &::before {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: currentcolor;
+    content: '';
+  }
+
+  &[data-tone='accent'] {
+    background: var(--color-accent-pale);
+    color: var(--color-accent);
+  }
+
+  &[data-tone='warning'] {
+    background: var(--color-warning-pale);
+    color: var(--color-warning-dark);
+  }
+
+  &[data-tone='success'] {
+    background: var(--color-success-pale);
+    color: var(--color-success-dark);
+  }
+}

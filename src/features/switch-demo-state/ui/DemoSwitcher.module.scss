@@ -1,38 +1,64 @@
 .switcher {
+  container-type: inline-size;
   min-width: 0;
-  padding: 0;
-  border: 0;
-  color: var(--color-paper);
-  font-size: var(--text-small);
+  margin: 0;
+  padding: var(--space-2);
+  border: 1px dashed var(--color-line-strong);
+  border-radius: var(--radius-control);
 }
 
 .legend {
-  margin-bottom: var(--space-2);
-  padding: 0;
+  margin-left: var(--space-1);
+  padding-inline: 6px;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
 }
 
 .options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+  display: grid;
+  gap: 2px;
 }
 
 .option {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-line-strong);
-  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  color: var(--color-muted);
   cursor: pointer;
 
-  &:has(input:checked) {
-    border-color: var(--color-paper);
-    background: var(--color-paper);
+  &::before {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent-light);
+    content: '';
+  }
+
+  &:hover {
     color: var(--color-ink);
-    font-weight: 600;
+  }
+
+  &:has(input:checked) {
+    border-color: var(--color-line);
+    background: var(--color-paper);
+    box-shadow: var(--shadow-small);
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+
+  &:has(input:checked)::before {
+    background: var(--color-accent);
   }
 
   &:has(input:focus-visible) {
-    outline: 3px solid var(--color-focus-on-dark);
+    outline: 3px solid var(--color-focus);
     outline-offset: 2px;
   }
 }
@@ -42,4 +68,28 @@
   inset: 0;
   opacity: 0;
   cursor: pointer;
+}
+
+// В боковой панели список, в широкой шапке телефона и планшета строка.
+@container (min-width: 290px) {
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .option {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .option,
+  .option::before {
+    transition:
+      background-color var(--motion-fast),
+      border-color var(--motion-fast),
+      color var(--motion-fast);
+  }
 }

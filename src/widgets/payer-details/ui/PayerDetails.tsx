@@ -9,7 +9,7 @@ export function PayerDetails({ payer }: { payer: Order['payer'] }) {
         Плательщик
       </h2>
       <dl className={styles.details}>
-        <div className={styles.wide}>
+        <div>
           <dt>Организация</dt>
           <dd>{payer.name}</dd>
         </div>
@@ -30,7 +30,6 @@ export function PayerDetails({ payer }: { payer: Order['payer'] }) {
           <dd>{payer.email}</dd>
         </div>
       </dl>
-      <p className={styles.note}>{payer.note}</p>
     </Card>
   )
 }

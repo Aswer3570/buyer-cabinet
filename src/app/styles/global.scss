@@ -1,18 +1,22 @@
 :root {
-  --color-page: #e9eef0;
+  --color-page: #eef1f2;
   --color-paper: #fff;
-  --color-soft: #f3f6f7;
-  --color-ink: #14262c;
-  --color-muted: #536469;
-  --color-line: #dbe3e6;
-  --color-line-strong: #8fa0a6;
-  --color-accent: #b8451a;
-  --color-accent-dark: #97360f;
-  --color-accent-pale: #fdeee7;
-  --color-done: #1f6b5c;
-  --color-done-pale: #e3f1ed;
-  --color-focus: #1c5fd0;
-  --color-focus-on-dark: #9cc2ff;
+  --color-soft: #f4f6f7;
+  --color-ink: #131417;
+  --color-ink-light: #35373d;
+  --color-muted: #616770;
+  --color-line: #e2e6e9;
+  --color-line-strong: #9aa2ab;
+  --color-accent: #5a4fe0;
+  --color-accent-light: #a9a2f3;
+  --color-accent-pale: #eeedfd;
+  --color-warning: #d48a17;
+  --color-warning-dark: #864f00;
+  --color-warning-pale: #fdf1dd;
+  --color-success: #1f9d57;
+  --color-success-dark: #17693b;
+  --color-success-pale: #e6f6ec;
+  --color-focus: #5a4fe0;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -22,16 +26,26 @@
   --space-6: 32px;
   --space-7: 48px;
 
-  --radius-small: 6px;
-  --radius-control: 10px;
-  --radius-card: 16px;
+  --radius-small: 8px;
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --radius-panel: 24px;
+  --radius-pill: 999px;
+
+  --shadow-small: 0 1px 2px rgb(19 20 23 / 6%);
+  --shadow-button: 0 1px 2px rgb(19 20 23 / 30%), inset 0 1px 0 rgb(255 255 255 / 16%);
+
+  --motion-fast: 150ms;
+  --motion-slow: 350ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   --font-text: 'Golos Text Variable', system-ui, sans-serif;
-  --text-small: 0.875rem;
-  --text-base: 1rem;
-  --text-title: 1.25rem;
-  --text-large: 1.75rem;
-  --text-total: 2.25rem;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --text-small: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-title: 1.0625rem;
+  --text-large: 1.5rem;
+  --text-total: 1.875rem;
 
   color-scheme: light;
 }
@@ -59,6 +73,8 @@ h1,
 h2,
 h3 {
   line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
